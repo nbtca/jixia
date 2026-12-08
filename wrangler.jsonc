@@ -10,7 +10,7 @@
   "vars": {
     "ACCESS_TEAM_DOMAIN": "https://nbtca.cloudflareaccess.com",
     // Audience tag of the Access application that protects ppt.nbtca.space.
-    "ACCESS_AUD": "<set after creating the Access application>"
+    "ACCESS_AUD": "d1a224bbcb7bca7aa6d491b4c3e40d151376bb3e1ff6670d553b2ac818400181"
   },
   "assets": {
     "directory": "dist",
