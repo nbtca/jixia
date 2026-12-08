@@ -2,6 +2,7 @@
 title: 在 NBTCA 写文档和博客
 author: m1ngsama
 date: 2026-12-02
+info: 给刚入会的同学。在文档站改一页文档，给协会博客投一篇稿，不会编程也能做到。
 layout: cover
 colorSchema: dark
 transition: fade

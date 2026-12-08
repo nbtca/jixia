@@ -25,6 +25,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The build renders each deck's first slide in Chromium for the index; CJK fonts keep it from showing boxes.
+      - run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk && pnpm exec playwright install --with-deps chromium
       - run: pnpm run typecheck
       - run: pnpm run build
 
@@ -47,6 +49,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The build renders each deck's first slide in Chromium for the index; CJK fonts keep it from showing boxes.
+      - run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk && pnpm exec playwright install --with-deps chromium
       - run: pnpm run deploy
       - name: Check that the site stays closed
         run: |

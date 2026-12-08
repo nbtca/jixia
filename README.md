@@ -44,7 +44,7 @@ always read with its speaker's context and is not passed around without it.
 - **Merge to publish.** A pull request is checked by CI. Once it is merged into
   `main`, the deck is live.
 
-<img alt="The ppt.nbtca.space index: a red seal, the line 协会的讲座、分享和培训，讲稿都留在这里, the list of decks, and a note on the name" src="docs/index.webp" width="820">
+<img alt="The ppt.nbtca.space index: a red seal, the line 协会的讲座、分享和培训，讲稿都留在这里, decks grouped by year with their first slide, and notes on the name, presenting, and giving a talk" src="docs/index.webp" width="820">
 
 ## Add a deck
 
@@ -62,8 +62,11 @@ Start `slides.md` with this headmatter:
 title: 讲稿标题
 author: your-github-username
 date: 2026-12-02
+info: 一两句话，说给谁讲、讲完能做什么。显示在讲稿列表里。
 ---
 ```
+
+`info` is optional.
 
 The directory name becomes the URL, `ppt.nbtca.space/my-talk/`, and may use
 lowercase letters, digits and dashes. Put images in `decks/my-talk/public/` and
@@ -121,13 +124,19 @@ starts on the grid stays on it. Rules are drawn as backgrounds and add no
 height. Paragraphs are justified, which only stays even because the column is
 a whole number of characters. Punctuation in headlines is set half-width.
 
+Each deck in the list shows its first slide, which the build renders with
+Slidev's exporter and saves as a 640 px WebP of a few KB. Decks are grouped by
+year, with the year in Chinese numerals as on a book's colophon. The footer
+names the signed-in account and links to sign out. Decks get the seal as their
+icon and "· 稷下" in place of Slidev's "- Slidev" in the tab title.
+
 The build keeps only the glyphs these pages use, so the font is about 90 KB
 instead of 11 MB.
 
 ## How it works
 
 ```
-decks/<name>/ ──────────┬─ pnpm build ─▶ dist/<name>/          one Slidev build per deck
+decks/<name>/ ──────────┬─ pnpm build ─▶ dist/<name>/          one Slidev build per deck, with cover.webp
 Noto Serif SC (pinned) ─┘                dist/decks.json       title, author, date, slide count
                                          dist/fonts/           glyph subset for the site pages
 
