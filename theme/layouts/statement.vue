@@ -8,17 +8,18 @@
 .statement {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding-left: 9rem;
-  padding-right: 9rem;
+  text-align: center;
 }
 .statement :deep(h1) {
-  font-size: 4rem;
-  line-height: 1.35;
+  max-width: 18em;
+  font-size: 4.25rem;
+  line-height: 1.2;
 }
 .statement :deep(p) {
   max-width: 32em;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   color: var(--muted);
 }
 </style>

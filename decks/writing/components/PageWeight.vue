@@ -45,28 +45,28 @@ const rows = [
   font-size: 1.25rem;
 }
 .track {
-  height: 2.25rem;
-  border-radius: 2px;
+  height: 2.5rem;
+  border-radius: 10px;
   background: var(--panel);
   overflow: hidden;
 }
 .fill {
   height: 100%;
-  background: var(--qing);
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--sky), var(--glow));
   transform-origin: left;
   transition: transform 1.2s var(--ease);
 }
 .bad .fill {
-  background: var(--zhu);
+  background: linear-gradient(90deg, #ff9f6b, var(--bad));
 }
 .value {
-  font-family: var(--serif);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 .bad .value {
-  color: var(--zhu);
+  color: var(--bad);
 }
 </style>

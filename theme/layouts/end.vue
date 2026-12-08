@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import Seal from "../components/Seal.vue";
+import logo from "../assets/nbtca-logo.svg";
 </script>
 
 <template>
   <div class="slidev-layout end">
-    <div class="slips" />
-    <div class="body"><slot /></div>
-    <Seal class="seal" />
+    <slot />
+    <img :src="logo" alt="NBTCA 会徽" class="mark">
   </div>
 </template>
 
@@ -14,14 +13,14 @@ import Seal from "../components/Seal.vue";
 .end {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  text-align: center;
 }
-.body {
-  position: relative;
-}
-.seal {
-  position: absolute;
-  right: 6rem;
-  bottom: 4rem;
+.mark {
+  width: 3rem;
+  margin-top: 3rem;
+  filter: brightness(0) invert(1);
+  opacity: 0.6;
 }
 </style>

@@ -15,16 +15,21 @@ const src = computed(() => import.meta.env.BASE_URL + props.image.replace(/^\//,
 
 <style scoped>
 .image {
-  display: grid;
-  grid-template-columns: 20rem 1fr;
-  gap: 3rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  padding-bottom: 0;
+  text-align: center;
+}
+.head :deep(h1) {
+  margin-bottom: 0.5rem;
 }
 .head :deep(p) {
   color: var(--muted);
 }
 .shot {
-  max-height: 32rem;
-  justify-self: end;
+  margin-top: auto;
+  width: 82%;
+  border-radius: 16px 16px 0 0;
 }
 </style>

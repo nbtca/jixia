@@ -10,7 +10,7 @@
   <a href="https://sli.dev"><img alt="Built with Slidev" src="https://img.shields.io/badge/built_with-Slidev-2b90b6"></a>
 </p>
 
-<img alt="Four slides from the first deck: the cover, a statement, a large figure in red, and a code walkthrough" src="docs/decks.webp" width="820">
+<img alt="Four slides from the first deck: the cover, a branch diagram, a large figure in red, and a code walkthrough" src="docs/decks.webp" width="820">
 
 </div>
 
@@ -32,13 +32,12 @@ always read with its speaker's context and is not passed around without it.
 
 ## Highlights
 
-- **A stage of its own.** Headlines are set in a Song serif on dark ink, with
-  faint bamboo-slip rules behind the cover and section slides, a red seal, and
-  folio numbers in the corner. Each deck ships a font subset with
-  only the characters it uses: 180 KB instead of 11 MB.
-- **Built for the room.** Type is large enough for the back row, one idea fills
-  a slide, and animations step with the speaker's clicks. Presenter notes,
-  timer and drawing work as in any Slidev deck.
+- **Two looks, each for its job.** The site that lists the decks takes its
+  style from the name: a Song serif on dark ink, faint bamboo-slip rules and a
+  red seal. The decks use a keynote theme built for a projector: a black stage,
+  large type, one idea per slide, and the NBTCA blue.
+- **Built for the room.** Animations step with the speaker's clicks. Presenter
+  notes, timer and drawing work as in any Slidev deck.
 - **Members only, checked twice.** Cloudflare Access signs members in with
   their NBTCA account, and the Worker verifies the Access token on every
   request, so a misconfigured Access application still keeps the site closed.
@@ -82,49 +81,53 @@ The build stops with a message in Chinese when a deck:
 
 [`decks/writing`](decks/writing/slides.md) is a complete deck to copy from.
 
-## The theme
+## The deck theme
+
+`theme/` is the Slidev theme every deck uses, modeled on product keynotes: a
+black stage, white type large enough for the back row, the NBTCA blue as the
+only accent, and short entrances on each click.
 
 | Layout | Use it for |
 | --- | --- |
-| `cover` | The first slide. Shows the seal, the logo, `author` and `date`. |
-| `section` | The start of a part. Set `no: 一` to print 第一讲 beside the title. |
+| `cover` | The first slide. Shows the logo, `author` and `date`. |
+| `section` | The start of a part of the talk. |
 | `statement` | One sentence that carries the slide. |
 | `fact` | One large figure and a line that explains it. |
-| `image` | A short heading beside a large screenshot, set with `image:` and `alt:`. |
+| `image` | A heading over a large screenshot, set with `image:` and `alt:`. |
 | `end` | The last slide. |
 | `default` | Everything else. Content is centered vertically. |
 
 | Class or component | Effect |
 | --- | --- |
-| `<span class="lit">` | Sets a phrase in the accent blue. |
-| `.compare` with `.bad` and `.good` | Two panels side by side, ruled in red and green. |
+| `<span class="lit">` | Fills a headline phrase with the blue gradient. |
+| `<span class="kicker">` | A small blue label above a heading. |
+| `.compare` with `.bad` and `.good` | Two panels side by side. |
 | `.rules` on a `<ul>` | One claim per row, with a `<p>` of detail under each. |
-| `.shot` on an `<img>` | A screenshot with a thin edge and a soft shadow. |
+| `.shot` on an `<img>` | A screenshot with a rounded edge and a blue glow. |
 | `<Steps :items>` | A numbered list that swaps a screenshot on each click. |
 | `<Explain :notes>` | A note that follows a code block's highlight steps. |
 
 Components that only one deck needs go in that deck's `components/`.
 
-| Token | Value | Role |
-| --- | --- | --- |
-| `--ink` | `#111110` | Background |
-| `--paper` | `#ece6da` | Text |
-| `--qing` | `#5b95d6` | Accent and links |
-| `--zhu` | `#c4402f` | Seal, numbers, warnings |
-| `--serif` | Noto Serif SC SemiBold | Headlines |
-| `--sans` | System UI fonts | Body text |
+Decks use the system fonts, because Chinese web fonts are megabytes and Google
+Fonts is unreachable in mainland China. PDF export and recording are turned off
+for viewers.
 
-Body text uses the system fonts because Chinese web fonts are megabytes and
-Google Fonts is unreachable in mainland China. PDF export and recording are
-turned off for viewers.
+## The site
+
+The index and the sign-in notice are rendered by the Worker in
+`src/worker.ts`. Their style comes from the name: headlines in Noto Serif SC
+on ink `#111110`, paper-coloured text `#ece6da`, a red seal `#c4402f`, and
+faint vertical rules like bamboo slips. The build keeps only the glyphs these
+pages use, so the font is 72 KB instead of 11 MB.
 
 ## How it works
 
 ```
 decks/<name>/slides.md ─┐
 theme/ ─────────────────┼─ pnpm build ─▶ dist/<name>/          one Slidev build per deck
-Noto Serif SC (pinned) ─┘                dist/<name>/fonts/    glyph subset for that deck
-                                         dist/decks.json       title, author, date, slide count
+Noto Serif SC (pinned) ─┘                dist/decks.json       title, author, date, slide count
+                                         dist/fonts/           glyph subset for the site pages
 
 request ─▶ Cloudflare Access ─▶ src/worker.ts ─▶ static assets
            (NBTCA sign-in)      verifies the token, renders the index,
@@ -162,5 +165,5 @@ token with the matching key and send it as the `CF_Authorization` cookie.
 
 ## Credits
 
-Headlines use [Noto Serif SC](https://github.com/notofonts/noto-cjk) under the
+The site uses [Noto Serif SC](https://github.com/notofonts/noto-cjk) under the
 SIL Open Font License 1.1. Decks are built with [Slidev](https://sli.dev).

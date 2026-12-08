@@ -14,7 +14,7 @@ const images = new Set([".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff"
 const cli = createRequire(import.meta.url).resolve("@slidev/cli/package.json");
 const { load } = await import(createRequire(cli).resolve("@slidev/parser/fs"));
 
-// Noto Serif SC is 11 MB, so each deck ships only the glyphs its own text uses.
+// The site pages use Noto Serif SC, which is 11 MB, so the build ships only the glyphs they use.
 const SERIF = {
   url: "https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf",
   sha256: "517d9736136b3b4e9aea742a7e1acda1922aea91a4425bd8db79281934055bf5",
@@ -43,8 +43,6 @@ async function writeSubset(source, text, out) {
   writeFileSync(out, woff2);
   writeFileSync(join(dirname(out), "OFL.txt"), readFileSync(join(root, "scripts/noto-serif-ofl.txt")));
 }
-
-const read = (paths) => paths.map((f) => readFileSync(f, "utf8")).join("");
 
 const only = process.argv[2];
 const decks = readdirSync(decksDir, { withFileTypes: true })
@@ -89,7 +87,6 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 
 const source = await serif();
-const themeText = read(files(join(root, "theme")).filter((f) => f.endsWith(".vue")));
 
 const day = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
 const entries = [];
@@ -100,8 +97,6 @@ for (const { name, dir, data } of loaded) {
   });
   // Static Assets only reads _redirects at the root; the Worker handles deck routing.
   rmSync(join(dist, name, "_redirects"), { force: true });
-  const deckText = read(files(dir).filter((f) => /\.(md|vue)$/.test(f)));
-  await writeSubset(source, themeText + deckText, join(dist, name, "fonts/serif.woff2"));
   const { headmatter, slides } = data;
   entries.push({
     name,

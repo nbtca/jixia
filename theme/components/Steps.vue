@@ -52,7 +52,7 @@ li.done {
   color: var(--muted);
 }
 li.on {
-  color: var(--paper);
+  color: var(--fg);
 }
 .n {
   position: absolute;
@@ -62,16 +62,15 @@ li.on {
   height: 1.75rem;
   display: grid;
   place-items: center;
-  border-radius: 3px;
+  border-radius: 50%;
   background: var(--panel);
-  font-family: var(--serif);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 650;
   transition: background 0.4s var(--ease);
 }
 li.on .n {
-  background: var(--zhu);
-  color: #f6eee2;
+  background: var(--glow);
+  color: #fff;
 }
 .stage {
   display: grid;

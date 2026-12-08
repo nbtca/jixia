@@ -72,8 +72,9 @@ clicks: 4
 
 ---
 layout: section
-no: 一
 ---
+
+<span class="kicker">第一步</span>
 
 # 先写自己
 
@@ -129,8 +130,9 @@ joined: 2026-09
 
 ---
 layout: section
-no: 二
 ---
+
+<span class="kicker">第二步</span>
 
 # 改一页文档
 
@@ -179,7 +181,7 @@ clicks: 4
 2. 单击“登录后在本页编辑”。
 3. 改完单击“提交”。
 
-<p class="mt-4">读者想把事做成。每一步都要能照着点。</p>
+<p class="mt-6">读者想把事做成。每一步都要能照着点。</p>
 
 </div>
 <div>
@@ -228,8 +230,9 @@ clicks: 4
 
 ---
 layout: section
-no: 三
 ---
+
+<span class="kicker">第三步</span>
 
 # 投一篇博客
 
@@ -288,9 +291,9 @@ tags: ["标签一", "标签二"]
 layout: fact
 ---
 
-# <span class="zhu">1.7 MB</span>
+# <span class="bad-text">1.7 MB</span>
 
-有篇文章的封面写成了本地路径。整张图被转成文字塞进 HTML，协会首页从 281 KB 涨到了 1.7 MB。
+有篇文章的封面写成了本地路径，<br>协会首页从 281 KB 涨到了这么大。
 
 <!--
 这是真事，出自 nbtca/Home#176 的审稿留言。
