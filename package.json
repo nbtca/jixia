@@ -1,0 +1,19 @@
+{
+  "name": "jixia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "node scripts/build.mjs",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.2.1",
+    "slidev-theme-nbtca": "link:./theme",
+    "typescript": "7.0.2",
+    "vue": "3.5.46",
+    "wrangler": "4.170.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jixia",
+  "account_id": "a415a3ae7a197093d02233755d38800b",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "ppt.nbtca.space", "custom_domain": true }],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://nbtca.cloudflareaccess.com",
+    // Audience tag of the Access application that protects ppt.nbtca.space.
+    "ACCESS_AUD": "<set after creating the Access application>"
+  },
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  }
+}

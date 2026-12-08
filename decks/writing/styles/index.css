@@ -1,0 +1,55 @@
+.tip {
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: var(--panel);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.tip strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--fg);
+}
+
+.bad-text {
+  color: var(--bad);
+}
+
+.alt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.todo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  text-align: left;
+}
+
+.todo a {
+  padding: 1.4rem;
+  border-radius: 20px;
+  background: var(--panel);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--fg);
+}
+
+.todo span {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--glow);
+}
