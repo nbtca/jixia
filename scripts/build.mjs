@@ -45,14 +45,6 @@ async function writeSubset(source, text, out) {
   writeFileSync(join(dirname(out), "OFL.txt"), readFileSync(join(root, "scripts/noto-serif-ofl.txt")));
 }
 
-// Slidev's defaults load a favicon from jsDelivr and end every title in "- Slidev". A deck that sets its own keeps it.
-function brand(file) {
-  const html = readFileSync(file, "utf8")
-    .replace('href="https://cdn.jsdelivr.net/gh/slidevjs/slidev/assets/favicon.png"', 'href="/favicon.svg" type="image/svg+xml"')
-    .replaceAll(/( - Slidev)(<\/title>|">)/g, " · 稷下$2");
-  writeFileSync(file, html);
-}
-
 // The index shows each deck's first slide, so the build renders it in Chromium and keeps a small WebP.
 async function cover(name, dir) {
   const out = join(root, "node_modules/.cache/jixia/covers", name);
@@ -116,7 +108,6 @@ for (const { name, dir, data } of loaded) {
   });
   // Static Assets only reads _redirects at the root; the Worker handles deck routing.
   rmSync(join(dist, name, "_redirects"), { force: true });
-  brand(join(dist, name, "index.html"));
   await cover(name, dir);
   const { headmatter, slides } = data;
   entries.push({

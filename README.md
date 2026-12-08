@@ -108,8 +108,7 @@ from it.
 
 Every deck also loads the small addon in `addon/`. It makes slide changes
 replace the browser history entry, so Back leaves the deck instead of stepping
-through every slide. It adds a home button to the deck's toolbar, and it
-remembers the last slide shown so the index can offer to continue from there. PDF download stays off unless a deck turns it on.
+through every slide. PDF download stays off unless a deck turns it on.
 
 ## The site
 
@@ -128,8 +127,7 @@ a whole number of characters. Punctuation in headlines is set half-width.
 Each deck in the list shows its first slide, which the build renders with
 Slidev's exporter and saves as a 640 px WebP of a few KB. Decks are grouped by
 year, with the year in Chinese numerals as on a book's colophon. The footer
-names the signed-in account and links to sign out. Decks get the seal as their
-icon and "· 稷下" in place of Slidev's "- Slidev" in the tab title.
+names the signed-in account and links to sign out.
 
 The build keeps only the glyphs these pages use, so the font is about 90 KB
 instead of 11 MB.

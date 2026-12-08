@@ -103,11 +103,9 @@ const year = (date: string) => [...date.slice(0, 4)].map((d) => NUMERALS[+d]).jo
 const day = (date: string) => `${+date.slice(5, 7)} 月 ${+date.slice(8, 10)} 日`;
 
 function deck(d: Deck) {
-  return `<li class="deck"><img src="/${d.name}/cover.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><div><time datetime="${d.date}">${day(d.date)}</time><h3><a href="/${d.name}/">${escape(d.title)}</a></h3>${d.info ? `<p>${escape(d.info)}</p>` : ""}<span class="meta"><span>${icon("user")}${escape(d.author)}</span><span>${icon("slides")}${d.slides} 页</span></span><span class="actions"><a class="btn primary" href="/${d.name}/" data-deck="${d.name}">打开</a><a class="btn" href="/${d.name}/presenter">演讲者视图</a></span></div></li>`;
+  return `<li class="deck"><img src="/${d.name}/cover.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><div><time datetime="${d.date}">${day(d.date)}</time><h3><a href="/${d.name}/">${escape(d.title)}</a></h3>${d.info ? `<p>${escape(d.info)}</p>` : ""}<span class="meta"><span>${icon("user")}${escape(d.author)}</span><span>${icon("slides")}${d.slides} 页</span></span><span class="actions"><a class="btn primary" href="/${d.name}/">打开</a><a class="btn" href="/${d.name}/presenter">演讲者视图</a></span></div></li>`;
 }
 
-// Decks save the last slide shown (addon/setup/main.ts), so a member can pick up where they stopped.
-const RESUME = `<script>for(const a of document.querySelectorAll("[data-deck]")){const n=localStorage.getItem("jixia:/"+a.dataset.deck+"/");if(n&&n!=="1"){a.href="/"+a.dataset.deck+"/"+n;a.textContent="从第 "+n+" 页继续"}}</script>`;
 
 async function index(request: Request, env: Env, email: string) {
   const res = await env.ASSETS.fetch(new URL("/decks.json", request.url));
@@ -127,7 +125,7 @@ ${list || `<h2><span>讲稿</span></h2><p class="row sub">还没有讲稿。</p>
 <div class="row"><span class="label">稷下</span><p>战国时，齐国在都城临淄的稷门下设学宫，各家学者都可以来讲学、辩论，后人说那是百家争鸣的年代。协会借用这个名字：会一门手艺的社员上台讲，听的人随时提问，讲完的稿子留给后来的人。</p></div>
 <div class="row"><span class="label">放映</span><p>按<kbd>F</kbd>全屏，按<kbd>O</kbd>看全部页面，按<kbd>G</kbd>跳到指定页。上台时从“演讲者视图”打开，备注、计时和下一页都在里面，投影上只显示讲稿。</p></div>
 <div class="row"><span class="label">想讲一次</span><p>选题可以先在 GitHub 上提出来，大家帮着出主意；讲稿写好后开 PR，合并进 main 后自动上线。</p><div class="actions"><a class="btn primary" href="https://github.com/nbtca/jixia/issues/new?template=talk.yml">提一个选题${icon("ext", "i ext")}</a><a class="btn" href="https://github.com/nbtca/jixia#add-a-deck">交一份讲稿${icon("ext", "i ext")}</a></div></div>`,
-    RESUME + `<footer><span>${icon("github")}源代码在 ${ext("https://github.com/nbtca/jixia", "nbtca/jixia")} 公开，讲稿只对社员开放。</span><span>${escape(email)}<a class="out" href="/cdn-cgi/access/logout">${icon("out")}退出</a></span></footer>`,
+    `<footer><span>${icon("github")}源代码在 ${ext("https://github.com/nbtca/jixia", "nbtca/jixia")} 公开，讲稿只对社员开放。</span><span>${escape(email)}<a class="out" href="/cdn-cgi/access/logout">${icon("out")}退出</a></span></footer>`,
   );
 }
 
