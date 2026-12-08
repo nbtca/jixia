@@ -52,8 +52,27 @@ h2{display:flex;justify-content:space-between;margin-top:calc(var(--lh)*3);backg
 .deck .meta{color:var(--faint)}
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:calc(var(--lh)*4);background:linear-gradient(rgb(235 229 217/.14),rgb(235 229 217/.14)) top/100% 1px no-repeat;padding-top:calc(var(--lh)/2);font-size:.82rem;color:var(--faint)}
 footer a{color:var(--muted)}
+.out{display:inline-flex;gap:.3em;align-items:center;margin-left:.8em;text-decoration:none}.out:hover{color:var(--paper)}
+code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;color:var(--paper)}
+.i{width:1em;height:1em;vertical-align:-.14em;flex:none}
+.ext{margin-left:.1em;width:.8em;height:.8em;opacity:.6;transition:opacity .2s,transform .2s}
+a:hover .ext{opacity:1;transform:translate(1px,-1px)}
+kbd{display:inline-grid;place-content:center;min-width:1.5em;height:1.4em;margin:0 .2em;padding:0 .3em;border-radius:4px;background:rgb(235 229 217/.08);box-shadow:inset 0 -1px 0 rgb(235 229 217/.18),0 0 0 1px rgb(235 229 217/.14);font:500 .8rem/1 var(--sans);color:var(--paper);vertical-align:.05em}
+.meta{display:flex;gap:1.2em}.meta span{display:inline-flex;gap:.35em;align-items:center}
+footer span{display:inline-flex;gap:.4em;align-items:center}
 ::selection{background:rgb(196 64 47/.45);color:#fff}
 @media (max-width:640px){html{font-size:16px}.row{grid-template-columns:1fr}.row p{grid-column:1}.deck{grid-template-columns:1fr}.deck img{grid-row:auto;height:auto;aspect-ratio:16/9;margin-bottom:calc(var(--lh)/2)}footer{flex-direction:column;gap:0}}`;
+
+// Phosphor Icons, regular weight (MIT), from @iconify-json/ph.
+const ICONS = {
+  github: `<path fill="currentColor" d="M208.31 75.68A59.78 59.78 0 0 0 202.93 28a8 8 0 0 0-6.93-4a59.75 59.75 0 0 0-48 24h-24a59.75 59.75 0 0 0-48-24a8 8 0 0 0-6.93 4a59.78 59.78 0 0 0-5.38 47.68A58.14 58.14 0 0 0 56 104v8a56.06 56.06 0 0 0 48.44 55.47A39.8 39.8 0 0 0 96 192v8H72a24 24 0 0 1-24-24a40 40 0 0 0-40-40a8 8 0 0 0 0 16a24 24 0 0 1 24 24a40 40 0 0 0 40 40h24v16a8 8 0 0 0 16 0v-40a24 24 0 0 1 48 0v40a8 8 0 0 0 16 0v-40a39.8 39.8 0 0 0-8.44-24.53A56.06 56.06 0 0 0 216 112v-8a58.14 58.14 0 0 0-7.69-28.32M200 112a40 40 0 0 1-40 40h-48a40 40 0 0 1-40-40v-8a41.74 41.74 0 0 1 6.9-22.48a8 8 0 0 0 1.1-7.69a43.8 43.8 0 0 1 .79-33.58a43.88 43.88 0 0 1 32.32 20.06a8 8 0 0 0 6.71 3.69h32.35a8 8 0 0 0 6.74-3.69a43.87 43.87 0 0 1 32.32-20.06a43.8 43.8 0 0 1 .77 33.58a8.09 8.09 0 0 0 1 7.65a41.7 41.7 0 0 1 7 22.52Z"/>`,
+  out: `<path fill="currentColor" d="M120 216a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8h64a8 8 0 0 1 0 16H56v160h56a8 8 0 0 1 8 8m109.66-93.66l-40-40a8 8 0 0 0-11.32 11.32L204.69 120H112a8 8 0 0 0 0 16h92.69l-26.35 26.34a8 8 0 0 0 11.32 11.32l40-40a8 8 0 0 0 0-11.32"/>`,
+  ext: `<path fill="currentColor" d="M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8"/>`,
+  user: `<path fill="currentColor" d="M230.92 212c-15.23-26.33-38.7-45.21-66.09-54.16a72 72 0 1 0-73.66 0c-27.39 8.94-50.86 27.82-66.09 54.16a8 8 0 1 0 13.85 8c18.84-32.56 52.14-52 89.07-52s70.23 19.44 89.07 52a8 8 0 1 0 13.85-8M72 96a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/>`,
+  slides: `<path fill="currentColor" d="M216 40h-80V24a8 8 0 0 0-16 0v16H40a16 16 0 0 0-16 16v120a16 16 0 0 0 16 16h39.36l-21.61 27a8 8 0 0 0 12.5 10l29.59-37h56.32l29.59 37a8 8 0 1 0 12.5-10l-21.61-27H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 136H40V56h176z"/>`,
+};
+const icon = (name: keyof typeof ICONS, cls = "i") => `<svg class="${cls}" viewBox="0 0 256 256" aria-hidden="true">${ICONS[name]}</svg>`;
+const ext = (href: string, text: string) => `<a href="${href}">${text}${icon("ext", "i ext")}</a>`;
 
 const MAST = `<a class="mast" href="/"><span class="seal">稷<br>下</span><span><b>稷下</b><small>浙大宁波理工学院计算机协会</small></span></a>`;
 
@@ -73,7 +92,7 @@ const year = (date: string) => [...date.slice(0, 4)].map((d) => NUMERALS[+d]).jo
 const day = (date: string) => `${+date.slice(5, 7)} 月 ${+date.slice(8, 10)} 日`;
 
 function deck(d: Deck) {
-  return `<li><a class="deck" href="/${d.name}/"><img src="/${d.name}/cover.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><time datetime="${d.date}">${day(d.date)}</time><strong>${escape(d.title)}</strong>${d.info ? `<p>${escape(d.info)}</p>` : ""}<span class="meta">${escape(d.author)} · ${d.slides} 页</span></a></li>`;
+  return `<li><a class="deck" href="/${d.name}/"><img src="/${d.name}/cover.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><time datetime="${d.date}">${day(d.date)}</time><strong>${escape(d.title)}</strong>${d.info ? `<p>${escape(d.info)}</p>` : ""}<span class="meta"><span>${icon("user")}${escape(d.author)}</span><span>${icon("slides")}${d.slides} 页</span></span></a></li>`;
 }
 
 async function index(request: Request, env: Env, email: string) {
@@ -92,9 +111,9 @@ async function index(request: Request, env: Env, email: string) {
 ${list || `<h2><span>讲稿</span></h2><p class="row sub">还没有讲稿。</p>`}
 <h2><span>关于</span></h2>
 <div class="row"><span class="label">稷下</span><p>战国时，齐国在都城临淄的稷门下设学宫，各家学者都可以来讲学、辩论，后人说那是百家争鸣的年代。协会借用这个名字：会一门手艺的社员上台讲，听的人随时提问，讲完的稿子留给后来的人。</p></div>
-<div class="row"><span class="label">放映</span><p>打开讲稿后，按 F 全屏，按 O 看全部页面。上台时在讲稿地址后面加上 /presenter，打开演讲者视图，备注和计时都在里面。</p></div>
-<div class="row"><span class="label">想讲一次</span><p>先<a href="https://github.com/nbtca/jixia/issues/new?template=talk.yml">提一个选题</a>，或者直接<a href="https://github.com/nbtca/jixia#add-a-deck">交一份讲稿</a>。合并进 main 后自动上线。</p></div>`,
-    `<footer><span>源代码在 <a href="https://github.com/nbtca/jixia">nbtca/jixia</a> 公开，讲稿只对社员开放。</span><span>${escape(email)}，<a href="/cdn-cgi/access/logout">退出</a></span></footer>`,
+<div class="row"><span class="label">放映</span><p>打开讲稿后，按<kbd>F</kbd>全屏，按<kbd>O</kbd>看全部页面。上台时在讲稿地址后面加上 <code>/presenter</code>，打开演讲者视图，备注和计时都在里面。</p></div>
+<div class="row"><span class="label">想讲一次</span><p>先${ext("https://github.com/nbtca/jixia/issues/new?template=talk.yml", "提一个选题")}，或者直接${ext("https://github.com/nbtca/jixia#add-a-deck", "交一份讲稿")}。合并进 main 后自动上线。</p></div>`,
+    `<footer><span>${icon("github")}源代码在 ${ext("https://github.com/nbtca/jixia", "nbtca/jixia")} 公开，讲稿只对社员开放。</span><span>${escape(email)}<a class="out" href="/cdn-cgi/access/logout">${icon("out")}退出</a></span></footer>`,
   );
 }
 
