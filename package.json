@@ -2,6 +2,7 @@
   "name": "jixia",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.29.3",
   "scripts": {
     "dev": "slidev",
     "build": "node scripts/build.mjs",
