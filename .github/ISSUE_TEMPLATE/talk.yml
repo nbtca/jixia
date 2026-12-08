@@ -1,0 +1,25 @@
+name: 想讲一次
+description: 提一个讲座或分享的选题，找人一起准备
+title: "选题："
+labels: ["talk"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: 讲什么
+      description: 一句话说清楚
+      placeholder: 用 Git 管理课程作业
+    validations:
+      required: true
+  - type: textarea
+    id: audience
+    attributes:
+      label: 讲给谁听
+      description: 听众要先会什么，听完能做什么
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: 大概什么时候
+      placeholder: 2027 年 3 月第二周

@@ -226,3 +226,25 @@
 .slidev-layout .compare .slidev-code {
   font-size: 1.05rem !important;
 }
+
+.slidev-layout .compare ol,
+.slidev-layout .compare ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4em;
+}
+
+.slidev-layout .compare ol {
+  list-style: decimal;
+}
+
+.slidev-layout .compare ul {
+  list-style: disc;
+}
+
+.slidev-layout .compare li::marker {
+  color: var(--faint);
+}
+
+.slidev-layout .compare li + li {
+  margin-top: 0.25rem;
+}

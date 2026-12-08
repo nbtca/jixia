@@ -1,16 +1,48 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { extname, join } from "node:path";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, extname, join } from "node:path";
+import subsetFont from "subset-font";
 
 const root = new URL("..", import.meta.url).pathname;
 const decksDir = join(root, "decks");
 const dist = join(root, "dist");
-const reserved = new Set(["decks.json", "robots.txt", "cdn-cgi"]);
+const reserved = new Set(["decks.json", "robots.txt", "cdn-cgi", "fonts"]);
 const images = new Set([".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".avif"]);
 
 const cli = createRequire(import.meta.url).resolve("@slidev/cli/package.json");
 const { load } = await import(createRequire(cli).resolve("@slidev/parser/fs"));
+
+// The site pages use Noto Serif SC, which is 11 MB, so the build ships only the glyphs they use.
+const SERIF = {
+  url: "https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf",
+  sha256: "517d9736136b3b4e9aea742a7e1acda1922aea91a4425bd8db79281934055bf5",
+  cache: join(root, "node_modules/.cache/jixia/NotoSerifSC-SemiBold.otf"),
+};
+const BASIC = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("") + "“”‘’—…·、。，：；！？（）《》「」〔〕→";
+
+async function serif() {
+  const sha = (buf) => createHash("sha256").update(buf).digest("hex");
+  if (existsSync(SERIF.cache)) {
+    const buf = readFileSync(SERIF.cache);
+    if (sha(buf) === SERIF.sha256) return buf;
+  }
+  const res = await fetch(SERIF.url);
+  if (!res.ok) throw new Error(`${SERIF.url} answered ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (sha(buf) !== SERIF.sha256) throw new Error(`${SERIF.url} does not match its pinned checksum`);
+  mkdirSync(dirname(SERIF.cache), { recursive: true });
+  writeFileSync(SERIF.cache, buf);
+  return buf;
+}
+
+async function writeSubset(source, text, out) {
+  const woff2 = await subsetFont(source, [...new Set(BASIC + text)].join(""), { targetFormat: "woff2" });
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, woff2);
+  writeFileSync(join(dirname(out), "OFL.txt"), readFileSync(join(root, "scripts/noto-serif-ofl.txt")));
+}
 
 const only = process.argv[2];
 const decks = readdirSync(decksDir, { withFileTypes: true })
@@ -54,6 +86,8 @@ if (problems.length) {
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 
+const source = await serif();
+
 const day = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
 const entries = [];
 for (const { name, dir, data } of loaded) {
@@ -75,6 +109,8 @@ for (const { name, dir, data } of loaded) {
 
 entries.sort((a, b) => b.date.localeCompare(a.date));
 writeFileSync(join(dist, "decks.json"), JSON.stringify(entries));
+const indexText = readFileSync(join(root, "src/worker.ts"), "utf8") + entries.map((e) => e.title + e.author).join("");
+await writeSubset(source, indexText, join(dist, "fonts/serif.woff2"));
 writeFileSync(join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n");
 const size = (dir) => files(dir).reduce((n, f) => n + statSync(f).size, 0);
 for (const e of entries) console.log(`${e.name}: ${(size(join(dist, e.name)) / 1024).toFixed(0)} KB`);
