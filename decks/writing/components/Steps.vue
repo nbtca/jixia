@@ -30,7 +30,7 @@ const src = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, "")
 <style scoped>
 .steps {
   display: grid;
-  grid-template-columns: 22rem 1fr;
+  grid-template-columns: 24rem 1fr;
   gap: 3rem;
   height: 30rem;
 }

@@ -1,0 +1,7 @@
+{
+  "name": "slidev-addon-jixia",
+  "private": true,
+  "type": "module",
+  "keywords": ["slidev-addon"],
+  "engines": { "slidev": ">=53.0.0" }
+}

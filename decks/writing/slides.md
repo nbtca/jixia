@@ -1,9 +1,15 @@
 ---
-theme: nbtca
 title: 在 NBTCA 写文档和博客
 author: m1ngsama
 date: 2026-12-02
 layout: cover
+colorSchema: dark
+transition: fade
+mdc: true
+aspectRatio: 16/9
+canvasWidth: 1280
+fonts:
+  provider: none
 ---
 
 # 在 NBTCA<br><span class="lit">写文档和博客</span>

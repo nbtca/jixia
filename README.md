@@ -10,7 +10,7 @@
   <a href="https://sli.dev"><img alt="Built with Slidev" src="https://img.shields.io/badge/built_with-Slidev-2b90b6"></a>
 </p>
 
-<img alt="Four slides from the first deck: the cover, a branch diagram, a large figure in red, and a code walkthrough" src="docs/decks.webp" width="820">
+<img alt="Four slides from the keynote-style example deck: the cover, a branch diagram, a large figure in red, and a code walkthrough" src="docs/decks.webp" width="820">
 
 </div>
 
@@ -32,12 +32,13 @@ always read with its speaker's context and is not passed around without it.
 
 ## Highlights
 
-- **Two looks, each for its job.** The site that lists the decks takes its
-  style from the name: a Song serif on dark ink, faint bamboo-slip rules and a
-  red seal. The decks use a keynote theme built for a projector: a black stage,
-  large type, one idea per slide, and the NBTCA blue.
-- **Built for the room.** Animations step with the speaker's clicks. Presenter
-  notes, timer and drawing work as in any Slidev deck.
+- **Each deck looks the way its speaker wants.** A deck with no styling of its
+  own is a plain Slidev deck. A speaker who wants more adds layouts,
+  components and CSS inside the deck's own directory, and nothing leaks into
+  other decks. [`decks/writing`](decks/writing) is a keynote-style example.
+- **A site with a style of its own.** The index takes its look from the name:
+  a Song serif on dark ink, faint bamboo-slip rules and a red seal, with sizes
+  counted in characters.
 - **Members only, checked twice.** Cloudflare Access signs members in with
   their NBTCA account, and the Worker verifies the Access token on every
   request, so a misconfigured Access application still keeps the site closed.
@@ -59,11 +60,9 @@ Start `slides.md` with this headmatter:
 
 ```yaml
 ---
-theme: nbtca
 title: 讲稿标题
 author: your-github-username
 date: 2026-12-02
-layout: cover
 ---
 ```
 
@@ -74,58 +73,58 @@ refer to them as `/name.webp`. Then open a pull request.
 The build stops with a message in Chinese when a deck:
 
 - lacks `title`, `author` or `date`,
-- does not use `theme: nbtca`,
 - contains a PNG, JPEG or other image that is not WebP (convert with
   `cwebp -q 80 in.png -o out.webp`),
 - or sits in a directory whose name is not lowercase letters, digits and dashes.
 
+Add `fonts: { provider: none }` to the headmatter unless the deck needs web
+fonts. Otherwise Slidev loads them from Google Fonts, which is unreachable in
+mainland China.
+
 [`decks/writing`](decks/writing/slides.md) is a complete deck to copy from.
 
-## The deck theme
+## Styling a deck
 
-`theme/` is the Slidev theme every deck uses, modeled on product keynotes: a
-black stage, white type large enough for the back row, the NBTCA blue as the
-only accent, and short entrances on each click.
+With nothing else, a deck uses Slidev's default theme. Everything a deck adds
+lives in its own directory, following Slidev's
+[project structure](https://sli.dev/custom/directory-structure):
 
-| Layout | Use it for |
+| Path in `decks/<name>/` | What it holds |
 | --- | --- |
-| `cover` | The first slide. Shows the logo, `author` and `date`. |
-| `section` | The start of a part of the talk. |
-| `statement` | One sentence that carries the slide. |
-| `fact` | One large figure and a line that explains it. |
-| `image` | A heading over a large screenshot, set with `image:` and `alt:`. |
-| `end` | The last slide. |
-| `default` | Everything else. Content is centered vertically. |
+| `styles/index.css` | CSS for this deck |
+| `layouts/*.vue` | Layouts, used with `layout: <name>` on a slide |
+| `components/*.vue` | Components, usable in any slide of this deck |
+| `public/` | Images and other files, served from the deck's root |
 
-| Class or component | Effect |
-| --- | --- |
-| `<span class="lit">` | Fills a headline phrase with the blue gradient. |
-| `<span class="kicker">` | A small blue label above a heading. |
-| `.compare` with `.bad` and `.good` | Two panels side by side. |
-| `.rules` on a `<ul>` | One claim per row, with a `<p>` of detail under each. |
-| `.shot` on an `<img>` | A screenshot with a rounded edge and a blue glow. |
-| `<Steps :items>` | A numbered list that swaps a screenshot on each click. |
-| `<Explain :notes>` | A note that follows a code block's highlight steps. |
+A deck can also pick a published theme with `theme:` in its headmatter, as
+long as the theme is added to `package.json` in the same pull request.
 
-Components that only one deck needs go in that deck's `components/`.
+[`decks/writing`](decks/writing) is styled like a product keynote: a black
+stage, white type large enough for the back row, one accent blue, and
+`cover`, `section`, `statement`, `fact` and `end` layouts. Copy what you like
+from it.
 
-Decks use the system fonts, because Chinese web fonts are megabytes and Google
-Fonts is unreachable in mainland China. PDF export and recording are turned off
-for viewers.
+Every deck also loads the small addon in `addon/`. It makes slide changes
+replace the browser history entry, so Back leaves the deck instead of stepping
+through every slide. PDF download stays off unless a deck turns it on.
 
 ## The site
 
 The index and the sign-in notice are rendered by the Worker in
 `src/worker.ts`. Their style comes from the name: headlines in Noto Serif SC
 on ink `#111110`, paper-coloured text `#ece6da`, a red seal `#c4402f`, and
-faint vertical rules like bamboo slips. The build keeps only the glyphs these
-pages use, so the font is 72 KB instead of 11 MB.
+faint vertical rules like bamboo slips.
+
+The page is set the way Chinese books are: on a grid counted in characters.
+Body text is 17 px, the column holds 48 characters, and every vertical step is
+a multiple of one 30 px line. Paragraphs are justified, and opening
+punctuation at the start of a line is trimmed. The build keeps only the
+glyphs these pages use, so the font is about 90 KB instead of 11 MB.
 
 ## How it works
 
 ```
-decks/<name>/slides.md ─┐
-theme/ ─────────────────┼─ pnpm build ─▶ dist/<name>/          one Slidev build per deck
+decks/<name>/ ──────────┬─ pnpm build ─▶ dist/<name>/          one Slidev build per deck
 Noto Serif SC (pinned) ─┘                dist/decks.json       title, author, date, slide count
                                          dist/fonts/           glyph subset for the site pages
 
