@@ -28,7 +28,7 @@ const STYLE = `@font-face{font-family:"Jixia Serif";src:url(/fonts/serif.woff2) 
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:106.25%;line-height:var(--lh);text-spacing-trim:trim-start;-webkit-text-size-adjust:100%}
 body{min-height:100vh;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-main{width:min(40rem,round(down,100% - 2rem,1rem));margin:0 auto;padding:calc(var(--lh)*4) 0 calc(var(--lh)*2)}
+main{width:min(40rem,round(down,100% - 2rem,1rem));margin:0 auto;padding:calc(var(--lh)*3) 0 calc(var(--lh)*2)}
 p{text-align:justify}
 ol{list-style:none}
 a{color:inherit;text-decoration:underline 1px var(--faint);text-underline-offset:.3em}
@@ -37,24 +37,27 @@ a{color:inherit;text-decoration:underline 1px var(--faint);text-underline-offset
 .seal{display:grid;place-content:center;flex:none;width:calc(var(--lh)*2);height:calc(var(--lh)*2);border-radius:2px;background:var(--fill);color:var(--on-fill);font:600 1.3rem/1.1 var(--serif)}
 .mast b{display:block;font:600 1.25rem/var(--lh) var(--serif);letter-spacing:.1em}
 .mast small{display:block;font-size:.82rem;color:var(--muted)}
-h1{margin-top:calc(var(--lh)*3);font:600 2rem/calc(var(--lh)*2) var(--serif);font-feature-settings:"halt"}
+h1{margin-top:calc(var(--lh)*2);font:600 2rem/calc(var(--lh)*2) var(--serif);font-feature-settings:"halt"}
 .sub{color:var(--muted)}
-h2{display:flex;justify-content:space-between;margin-top:calc(var(--lh)*3);border-bottom:1px solid var(--line);margin-bottom:-1px;font-size:.82rem;font-weight:400;color:var(--muted)}
+h2{display:flex;justify-content:space-between;margin-top:calc(var(--lh)*2);border-bottom:1px solid var(--line);margin-bottom:-1px;font-size:.82rem;font-weight:400;color:var(--muted)}
 .row{display:grid;grid-template-columns:6rem 1fr;column-gap:2rem;align-items:baseline;padding:calc(var(--lh)/2) 0;background:linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat}
 .row .label{font-family:var(--serif)}
 .row p,.actions{grid-column:2}
 .row p{color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;min-height:calc(var(--lh)*2)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 1.15em;border-radius:22px;font-size:.94rem;font-weight:500;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s,transform .1s}
 .btn.primary{background:var(--fill);color:var(--on-fill);box-shadow:none}
 .btn:active{transform:scale(.97)}
-.deck{display:grid;grid-template-columns:calc(var(--lh)*4*16/9) 1fr;column-gap:2rem;padding:calc(var(--lh)/2) 0;background:linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat;text-decoration:none;border-radius:0}
-.deck:focus-visible{outline-offset:2px;border-radius:6px}
-.deck img{grid-row:span 4;width:100%;height:calc(var(--lh)*4);object-fit:cover;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.deck:active img{transform:scale(.98)}
+.deck{position:relative;display:grid;grid-template-columns:calc(var(--lh)*4*16/9) 1fr;column-gap:2rem;padding:calc(var(--lh)/2) 0;background:linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat}
+.deck img{width:100%;height:calc(var(--lh)*4);object-fit:cover;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.deck h3 a{text-decoration:none}
+.deck h3 a::after{content:"";position:absolute;inset:0}
+.deck h3 a:focus-visible{outline:none}.deck:has(h3 a:focus-visible){outline:2px solid var(--zhu);outline-offset:4px;border-radius:6px}
+.deck .actions{position:relative;margin-top:calc(var(--lh)/2)}
 .deck time,.meta{font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--muted)}
-.deck strong{font:600 1.25rem/var(--lh) var(--serif);font-feature-settings:"halt";transition:color .2s}
+.deck h3{font:600 1.25rem/var(--lh) var(--serif);font-feature-settings:"halt";transition:color .2s}
 .deck p{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deck:active img{transform:scale(.98)}
 .meta{display:flex;gap:1.2em;color:var(--faint)}.meta span{display:inline-flex;gap:.35em;align-items:center}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:1rem;margin-top:calc(var(--lh)*4);border-top:1px solid var(--line);font-size:.82rem;color:var(--faint)}
 footer>span{padding:calc(var(--lh)/2) 0}
@@ -67,9 +70,9 @@ code{word-break:break-all;font:.88em ui-monospace,"SF Mono",Menlo,monospace;colo
 .ext{width:.85em;height:.85em;opacity:.7;transition:opacity .2s,transform .2s var(--ease)}
 kbd{display:inline-grid;place-content:center;min-width:1.6em;height:1.45em;margin:0 .25em;padding:0 .35em;border-radius:5px;box-shadow:inset 0 -1px 0 var(--line),0 0 0 1px var(--line);font:500 .8rem/1 var(--sans);color:var(--paper);vertical-align:.05em}
 ::selection{background:rgb(196 64 47/.4)}
-@media (hover:hover){a:hover{text-decoration-color:var(--zhu)}.deck:hover img{transform:translateY(-2px);box-shadow:0 0 0 1px var(--faint),0 12px 24px -12px rgb(0 0 0/.6)}.deck:hover strong{color:var(--zhu)}.btn:hover{background:var(--line)}.btn.primary:hover{background:var(--zhu)}footer a:hover,.out:hover{color:var(--paper)}a:hover .ext{opacity:1;transform:translate(1px,-1px)}}
+@media (hover:hover){a:hover{text-decoration-color:var(--zhu)}.deck:has(h3 a:hover) img{transform:translateY(-2px);box-shadow:0 0 0 1px var(--faint),0 12px 24px -12px rgb(0 0 0/.6)}.deck:has(h3 a:hover) h3{color:var(--zhu)}.btn:hover{background:var(--line)}.btn.primary:hover{background:var(--zhu)}footer a:hover,.out:hover{color:var(--paper)}a:hover .ext{opacity:1;transform:translate(1px,-1px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.deck:hover img,.deck:active img,.btn:active{transform:none}}
-@media (max-width:640px){html{font-size:100%}.row{grid-template-columns:1fr}.row p,.actions{grid-column:1}.deck{grid-template-columns:1fr}.deck img{grid-row:auto;height:auto;aspect-ratio:16/9;margin-bottom:calc(var(--lh)/2)}footer{flex-direction:column;align-items:flex-start}footer>span{padding:calc(var(--lh)/4) 0}}`;
+@media (max-width:640px){html{font-size:100%}.row{grid-template-columns:1fr}.row p,.actions{grid-column:1}.deck{grid-template-columns:1fr}.deck img{height:auto;aspect-ratio:16/9;margin-bottom:calc(var(--lh)/2)}footer{flex-direction:column;align-items:flex-start}footer>span{padding:calc(var(--lh)/4) 0}}`;
 
 // Phosphor Icons, regular weight (MIT), from @iconify-json/ph.
 const ICONS = {
@@ -100,8 +103,11 @@ const year = (date: string) => [...date.slice(0, 4)].map((d) => NUMERALS[+d]).jo
 const day = (date: string) => `${+date.slice(5, 7)} 月 ${+date.slice(8, 10)} 日`;
 
 function deck(d: Deck) {
-  return `<li><a class="deck" href="/${d.name}/"><img src="/${d.name}/cover.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><time datetime="${d.date}">${day(d.date)}</time><strong>${escape(d.title)}</strong>${d.info ? `<p>${escape(d.info)}</p>` : ""}<span class="meta"><span>${icon("user")}${escape(d.author)}</span><span>${icon("slides")}${d.slides} 页</span></span></a></li>`;
+  return `<li class="deck"><img src="/${d.name}/cover.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><div><time datetime="${d.date}">${day(d.date)}</time><h3><a href="/${d.name}/">${escape(d.title)}</a></h3>${d.info ? `<p>${escape(d.info)}</p>` : ""}<span class="meta"><span>${icon("user")}${escape(d.author)}</span><span>${icon("slides")}${d.slides} 页</span></span><span class="actions"><a class="btn primary" href="/${d.name}/" data-deck="${d.name}">打开</a><a class="btn" href="/${d.name}/presenter">演讲者视图</a></span></div></li>`;
 }
+
+// Decks save the last slide shown (addon/setup/main.ts), so a member can pick up where they stopped.
+const RESUME = `<script>for(const a of document.querySelectorAll("[data-deck]")){const n=localStorage.getItem("jixia:/"+a.dataset.deck+"/");if(n&&n!=="1"){a.href="/"+a.dataset.deck+"/"+n;a.textContent="从第 "+n+" 页继续"}}</script>`;
 
 async function index(request: Request, env: Env, email: string) {
   const res = await env.ASSETS.fetch(new URL("/decks.json", request.url));
@@ -119,9 +125,9 @@ async function index(request: Request, env: Env, email: string) {
 ${list || `<h2><span>讲稿</span></h2><p class="row sub">还没有讲稿。</p>`}
 <h2><span>关于</span></h2>
 <div class="row"><span class="label">稷下</span><p>战国时，齐国在都城临淄的稷门下设学宫，各家学者都可以来讲学、辩论，后人说那是百家争鸣的年代。协会借用这个名字：会一门手艺的社员上台讲，听的人随时提问，讲完的稿子留给后来的人。</p></div>
-<div class="row"><span class="label">放映</span><p>打开讲稿后，按<kbd>F</kbd>全屏，按<kbd>O</kbd>看全部页面。上台时在讲稿地址后面加上 <code>/presenter</code>，打开演讲者视图，备注和计时都在里面。</p></div>
+<div class="row"><span class="label">放映</span><p>按<kbd>F</kbd>全屏，按<kbd>O</kbd>看全部页面，按<kbd>G</kbd>跳到指定页。上台时从“演讲者视图”打开，备注、计时和下一页都在里面，投影上只显示讲稿。</p></div>
 <div class="row"><span class="label">想讲一次</span><p>选题可以先在 GitHub 上提出来，大家帮着出主意；讲稿写好后开 PR，合并进 main 后自动上线。</p><div class="actions"><a class="btn primary" href="https://github.com/nbtca/jixia/issues/new?template=talk.yml">提一个选题${icon("ext", "i ext")}</a><a class="btn" href="https://github.com/nbtca/jixia#add-a-deck">交一份讲稿${icon("ext", "i ext")}</a></div></div>`,
-    `<footer><span>${icon("github")}源代码在 ${ext("https://github.com/nbtca/jixia", "nbtca/jixia")} 公开，讲稿只对社员开放。</span><span>${escape(email)}<a class="out" href="/cdn-cgi/access/logout">${icon("out")}退出</a></span></footer>`,
+    RESUME + `<footer><span>${icon("github")}源代码在 ${ext("https://github.com/nbtca/jixia", "nbtca/jixia")} 公开，讲稿只对社员开放。</span><span>${escape(email)}<a class="out" href="/cdn-cgi/access/logout">${icon("out")}退出</a></span></footer>`,
   );
 }
 

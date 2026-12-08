@@ -108,7 +108,8 @@ from it.
 
 Every deck also loads the small addon in `addon/`. It makes slide changes
 replace the browser history entry, so Back leaves the deck instead of stepping
-through every slide. PDF download stays off unless a deck turns it on.
+through every slide. It adds a home button to the deck's toolbar, and it
+remembers the last slide shown so the index can offer to continue from there. PDF download stays off unless a deck turns it on.
 
 ## The site
 
