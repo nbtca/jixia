@@ -36,15 +36,16 @@ always read with its speaker's context and is not passed around without it.
   own is a plain Slidev deck. A speaker who wants more adds layouts,
   components and CSS inside the deck's own directory, and nothing leaks into
   other decks. [`decks/writing`](decks/writing) is a keynote-style example.
-- **A site with a style of its own.** The index takes its look from the name:
-  a Song serif on dark ink and a red seal, set on a grid counted in characters.
+- **An index that stays out of the way.** The latest deck comes first, with
+  its cover and a button to watch it. The association's logo is the only brand
+  mark, and its blue is the only accent.
 - **Members only, checked twice.** Cloudflare Access signs members in with
   their NBTCA account, and the Worker verifies the Access token on every
   request, so a misconfigured Access application still keeps the site closed.
 - **Merge to publish.** A pull request is checked by CI. Once it is merged into
   `main`, the deck is live.
 
-<img alt="The ppt.nbtca.space index: a red seal, the line 协会的讲座、分享和培训，讲稿都留在这里, decks grouped by year with their first slide, and notes on the name, presenting, and giving a talk" src="docs/index.webp" width="820">
+<img alt="The ppt.nbtca.space index: the NBTCA logo, the line 讲过的，都在这里, and the latest deck with its cover, summary, keyboard shortcuts and a blue 观看 button" src="docs/index.webp" width="820">
 
 ## Add a deck
 
@@ -114,20 +115,21 @@ through every slide. PDF download stays off unless a deck turns it on.
 
 The index and the sign-in notice are rendered by the Worker in
 `src/worker.ts`. They have one job each: list the decks, and say who may see
-them. The style comes from the name: a red seal, headlines in Noto Serif SC,
-paper-coloured text `#ebe5d9` on ink `#121211`.
+them. Sizes, contrast and wording follow Apple's Human Interface Guidelines:
+a 34 px headline, 17 px body text, 13 px captions, secondary text at 7:1 or
+better, and the logo's blue `#124689` as the only accent, filling only the
+primary button.
 
-The page is set on a character grid, the way Chinese books are. The column is
-a whole number of 17 px characters (40 on a desktop, fewer on a phone, never a
-fraction), and every block is a whole number of 30 px lines, so text that
-starts on the grid stays on it. Rules are drawn as backgrounds and add no
-height. Paragraphs are justified, which only stays even because the column is
-a whole number of characters. Punctuation in headlines is set half-width.
+The layout is a 12-column grid. The latest deck takes 8 columns for its cover
+and 4 for its text; older decks take 4 columns each, so every edge falls on the
+same column lines. With a single deck the page fits on one screen, and the
+space above the content is half the space below it, a classical page margin
+that puts the content just above the centre. Line heights and gaps are
+multiples of 4 px.
 
-Each deck in the list shows its first slide, which the build renders with
-Slidev's exporter and saves as a 640 px WebP of a few KB. Decks are grouped by
-year, with the year in Chinese numerals as on a book's colophon. The footer
-names the signed-in account and links to sign out.
+Each deck shows its first slide, which the build renders with Slidev's
+exporter and saves as a 1280 px WebP. The footer links to proposing a talk,
+submitting a deck, and the source on GitHub.
 
 The build keeps only the glyphs these pages use, so the font is about 90 KB
 instead of 11 MB.

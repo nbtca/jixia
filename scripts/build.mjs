@@ -9,7 +9,7 @@ import subsetFont from "subset-font";
 const root = new URL("..", import.meta.url).pathname;
 const decksDir = join(root, "decks");
 const dist = join(root, "dist");
-const reserved = new Set(["decks.json", "robots.txt", "cdn-cgi", "fonts", "favicon.svg"]);
+const reserved = new Set(["decks.json", "robots.txt", "cdn-cgi", "fonts", "favicon.svg", "logo.svg"]);
 const images = new Set([".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".avif"]);
 
 const cli = createRequire(import.meta.url).resolve("@slidev/cli/package.json");
@@ -53,7 +53,7 @@ async function cover(name, dir) {
     cwd: dir,
     stdio: ["ignore", "ignore", "inherit"],
   });
-  await sharp(join(out, "1.png")).resize(640).webp({ quality: 82 }).toFile(join(dist, name, "cover.webp"));
+  await sharp(join(out, "1.png")).resize(1280).webp({ quality: 82 }).toFile(join(dist, name, "cover.webp"));
 }
 
 const only = process.argv[2];
@@ -125,6 +125,7 @@ writeFileSync(join(dist, "decks.json"), JSON.stringify(entries));
 const indexText = readFileSync(join(root, "src/worker.ts"), "utf8") + entries.map((e) => e.title + e.author).join("");
 await writeSubset(source, indexText, join(dist, "fonts/serif.woff2"));
 writeFileSync(join(dist, "favicon.svg"), readFileSync(join(root, "assets/favicon.svg")));
+writeFileSync(join(dist, "logo.svg"), readFileSync(join(root, "assets/nbtca-logo.svg")));
 writeFileSync(join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n");
 const size = (dir) => files(dir).reduce((n, f) => n + statSync(f).size, 0);
 for (const e of entries) {
