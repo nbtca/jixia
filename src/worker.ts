@@ -22,46 +22,54 @@ const escape = (s: string) =>
 // Set on a character grid, as Chinese books are: the column is a whole number of 17 px characters
 // and every block is a whole number of 30 px lines. Rules are backgrounds, so they add no height.
 const STYLE = `@font-face{font-family:"Jixia Serif";src:url(/fonts/serif.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{color-scheme:dark;--ink:#121211;--paper:#ebe5d9;--muted:#9a9387;--faint:#5c5850;--zhu:#c4402f;--lh:30px;--rule:linear-gradient(rgb(235 229 217/.14),rgb(235 229 217/.14)) bottom/100% 1px no-repeat;--serif:"Jixia Serif","Songti SC","Noto Serif SC",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{color-scheme:light dark;--ink:#121211;--paper:#ebe5d9;--muted:#9a9387;--faint:#8a847a;--line:rgb(235 229 217/.14);--card:#000;--zhu:#c4402f;--fill:#b0392a;--on-fill:#fbf6ee;--lh:1.765rem;--serif:"Jixia Serif","Songti SC","Noto Serif SC",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--ease:cubic-bezier(.2,.7,.3,1)}
+@media (prefers-color-scheme:light){:root{--ink:#f6f2ea;--paper:#1c1b19;--muted:#5f5a52;--faint:#6f6a61;--line:rgb(28 27 25/.14);--card:#1c1b19;--zhu:#b23a2a}}
+@media (prefers-contrast:more){:root{--muted:var(--paper);--faint:var(--paper);--line:var(--paper)}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:17px;line-height:var(--lh);text-spacing-trim:trim-start}
-body{min-height:100vh;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-main{width:min(40rem,round(down,100% - 2rem,1rem));margin:0 auto;padding:calc(var(--lh)*4) 0}
+html{font-size:106.25%;line-height:var(--lh);text-spacing-trim:trim-start;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+main{width:min(40rem,round(down,100% - 2rem,1rem));margin:0 auto;padding:calc(var(--lh)*4) 0 calc(var(--lh)*2)}
 p{text-align:justify}
 ol{list-style:none}
 a{color:inherit;text-decoration:underline 1px var(--faint);text-underline-offset:.3em}
-a:hover{text-decoration-color:var(--zhu)}
-a:focus-visible{outline:1px solid var(--zhu);outline-offset:3px}
-.mast{display:flex;gap:1rem;height:calc(var(--lh)*2);text-decoration:none}
-.seal{display:grid;place-content:center;width:calc(var(--lh)*2);border-radius:2px;background:var(--zhu);color:#f6eee2;font:600 1.3rem/1.1 var(--serif)}
+:focus-visible{outline:2px solid var(--zhu);outline-offset:4px;border-radius:4px}
+.mast{display:flex;gap:1rem;align-items:flex-start;min-height:calc(var(--lh)*2);text-decoration:none}
+.seal{display:grid;place-content:center;flex:none;width:calc(var(--lh)*2);height:calc(var(--lh)*2);border-radius:2px;background:var(--fill);color:var(--on-fill);font:600 1.3rem/1.1 var(--serif)}
 .mast b{display:block;font:600 1.25rem/var(--lh) var(--serif);letter-spacing:.1em}
 .mast small{display:block;font-size:.82rem;color:var(--muted)}
 h1{margin-top:calc(var(--lh)*3);font:600 2rem/calc(var(--lh)*2) var(--serif);font-feature-settings:"halt"}
 .sub{color:var(--muted)}
-h2{display:flex;justify-content:space-between;margin-top:calc(var(--lh)*3);background:var(--rule);font-size:.82rem;font-weight:400;color:var(--muted)}
-.row{display:grid;grid-template-columns:6rem 1fr auto;column-gap:2rem;align-items:baseline;padding:calc(var(--lh)/2) 0;background:var(--rule)}
-.row .label{font-family:var(--serif);font-size:1rem}
-.row p{grid-column:2/-1;color:var(--muted)}
-.deck{display:grid;grid-template-columns:calc(var(--lh)*4*16/9) 1fr;column-gap:2rem;padding:calc(var(--lh)/2) 0;background:var(--rule);text-decoration:none}
-.deck img{grid-row:span 4;width:100%;height:calc(var(--lh)*4);object-fit:cover;border-radius:3px;background:#000;box-shadow:0 0 0 1px rgb(235 229 217/.1);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
-.deck:hover img{transform:translateY(-2px);box-shadow:0 0 0 1px rgb(235 229 217/.25),0 12px 24px -12px #000}
-.deck time,.deck .meta{font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+h2{display:flex;justify-content:space-between;margin-top:calc(var(--lh)*3);border-bottom:1px solid var(--line);margin-bottom:-1px;font-size:.82rem;font-weight:400;color:var(--muted)}
+.row{display:grid;grid-template-columns:6rem 1fr;column-gap:2rem;align-items:baseline;padding:calc(var(--lh)/2) 0;background:linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat}
+.row .label{font-family:var(--serif)}
+.row p,.actions{grid-column:2}
+.row p{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;min-height:calc(var(--lh)*2)}
+.btn{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 1.15em;border-radius:22px;font-size:.94rem;font-weight:500;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s,transform .1s}
+.btn.primary{background:var(--fill);color:var(--on-fill);box-shadow:none}
+.btn:active{transform:scale(.97)}
+.deck{display:grid;grid-template-columns:calc(var(--lh)*4*16/9) 1fr;column-gap:2rem;padding:calc(var(--lh)/2) 0;background:linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat;text-decoration:none;border-radius:0}
+.deck:focus-visible{outline-offset:2px;border-radius:6px}
+.deck img{grid-row:span 4;width:100%;height:calc(var(--lh)*4);object-fit:cover;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.deck:active img{transform:scale(.98)}
+.deck time,.meta{font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--muted)}
 .deck strong{font:600 1.25rem/var(--lh) var(--serif);font-feature-settings:"halt";transition:color .2s}
-.deck:hover strong{color:#fff}
 .deck p{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.deck .meta{color:var(--faint)}
-footer{display:flex;justify-content:space-between;gap:1rem;margin-top:calc(var(--lh)*4);background:linear-gradient(rgb(235 229 217/.14),rgb(235 229 217/.14)) top/100% 1px no-repeat;padding-top:calc(var(--lh)/2);font-size:.82rem;color:var(--faint)}
-footer a{color:var(--muted)}
-.out{display:inline-flex;gap:.3em;align-items:center;margin-left:.8em;text-decoration:none}.out:hover{color:var(--paper)}
-code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;color:var(--paper)}
-.i{width:1em;height:1em;vertical-align:-.14em;flex:none}
-.ext{margin-left:.1em;width:.8em;height:.8em;opacity:.6;transition:opacity .2s,transform .2s}
-a:hover .ext{opacity:1;transform:translate(1px,-1px)}
-kbd{display:inline-grid;place-content:center;min-width:1.5em;height:1.4em;margin:0 .2em;padding:0 .3em;border-radius:4px;background:rgb(235 229 217/.08);box-shadow:inset 0 -1px 0 rgb(235 229 217/.18),0 0 0 1px rgb(235 229 217/.14);font:500 .8rem/1 var(--sans);color:var(--paper);vertical-align:.05em}
-.meta{display:flex;gap:1.2em}.meta span{display:inline-flex;gap:.35em;align-items:center}
-footer span{display:inline-flex;gap:.4em;align-items:center}
-::selection{background:rgb(196 64 47/.45);color:#fff}
-@media (max-width:640px){html{font-size:16px}.row{grid-template-columns:1fr}.row p{grid-column:1}.deck{grid-template-columns:1fr}.deck img{grid-row:auto;height:auto;aspect-ratio:16/9;margin-bottom:calc(var(--lh)/2)}footer{flex-direction:column;gap:0}}`;
+.meta{display:flex;gap:1.2em;color:var(--faint)}.meta span{display:inline-flex;gap:.35em;align-items:center}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:1rem;margin-top:calc(var(--lh)*4);border-top:1px solid var(--line);font-size:.82rem;color:var(--faint)}
+footer>span{padding:calc(var(--lh)/2) 0}
+footer .i{vertical-align:-.2em;margin-right:.3em}
+footer a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;margin:-10px 0;vertical-align:middle;color:var(--muted)}
+.out{padding:0 .2em;text-decoration:none}
+footer>span:last-child{display:flex;flex-wrap:wrap;column-gap:1em;align-items:center}
+code{word-break:break-all;font:.88em ui-monospace,"SF Mono",Menlo,monospace;color:var(--paper)}
+.i{width:1.15em;height:1.15em;flex:none}
+.ext{width:.85em;height:.85em;opacity:.7;transition:opacity .2s,transform .2s var(--ease)}
+kbd{display:inline-grid;place-content:center;min-width:1.6em;height:1.45em;margin:0 .25em;padding:0 .35em;border-radius:5px;box-shadow:inset 0 -1px 0 var(--line),0 0 0 1px var(--line);font:500 .8rem/1 var(--sans);color:var(--paper);vertical-align:.05em}
+::selection{background:rgb(196 64 47/.4)}
+@media (hover:hover){a:hover{text-decoration-color:var(--zhu)}.deck:hover img{transform:translateY(-2px);box-shadow:0 0 0 1px var(--faint),0 12px 24px -12px rgb(0 0 0/.6)}.deck:hover strong{color:var(--zhu)}.btn:hover{background:var(--line)}.btn.primary:hover{background:var(--zhu)}footer a:hover,.out:hover{color:var(--paper)}a:hover .ext{opacity:1;transform:translate(1px,-1px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.deck:hover img,.deck:active img,.btn:active{transform:none}}
+@media (max-width:640px){html{font-size:100%}.row{grid-template-columns:1fr}.row p,.actions{grid-column:1}.deck{grid-template-columns:1fr}.deck img{grid-row:auto;height:auto;aspect-ratio:16/9;margin-bottom:calc(var(--lh)/2)}footer{flex-direction:column;align-items:flex-start}footer>span{padding:calc(var(--lh)/4) 0}}`;
 
 // Phosphor Icons, regular weight (MIT), from @iconify-json/ph.
 const ICONS = {
@@ -78,7 +86,7 @@ const MAST = `<a class="mast" href="/"><span class="seal">稷<br>下</span><span
 
 function page(status: number, title: string, body: string, footer = "") {
   return new Response(
-    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#121211"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>${escape(title)}</title><link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin><style>${STYLE}</style></head><body><main>${MAST}${body}${footer}</main></body></html>`,
+    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>${escape(title)}</title><link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin><style>${STYLE}</style></head><body><main>${MAST}${body}${footer}</main></body></html>`,
     { status, headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } },
   );
 }
@@ -112,7 +120,7 @@ ${list || `<h2><span>讲稿</span></h2><p class="row sub">还没有讲稿。</p>
 <h2><span>关于</span></h2>
 <div class="row"><span class="label">稷下</span><p>战国时，齐国在都城临淄的稷门下设学宫，各家学者都可以来讲学、辩论，后人说那是百家争鸣的年代。协会借用这个名字：会一门手艺的社员上台讲，听的人随时提问，讲完的稿子留给后来的人。</p></div>
 <div class="row"><span class="label">放映</span><p>打开讲稿后，按<kbd>F</kbd>全屏，按<kbd>O</kbd>看全部页面。上台时在讲稿地址后面加上 <code>/presenter</code>，打开演讲者视图，备注和计时都在里面。</p></div>
-<div class="row"><span class="label">想讲一次</span><p>先${ext("https://github.com/nbtca/jixia/issues/new?template=talk.yml", "提一个选题")}，或者直接${ext("https://github.com/nbtca/jixia#add-a-deck", "交一份讲稿")}。合并进 main 后自动上线。</p></div>`,
+<div class="row"><span class="label">想讲一次</span><p>选题可以先在 GitHub 上提出来，大家帮着出主意；讲稿写好后开 PR，合并进 main 后自动上线。</p><div class="actions"><a class="btn primary" href="https://github.com/nbtca/jixia/issues/new?template=talk.yml">提一个选题${icon("ext", "i ext")}</a><a class="btn" href="https://github.com/nbtca/jixia#add-a-deck">交一份讲稿${icon("ext", "i ext")}</a></div></div>`,
     `<footer><span>${icon("github")}源代码在 ${ext("https://github.com/nbtca/jixia", "nbtca/jixia")} 公开，讲稿只对社员开放。</span><span>${escape(email)}<a class="out" href="/cdn-cgi/access/logout">${icon("out")}退出</a></span></footer>`,
   );
 }
@@ -125,7 +133,7 @@ async function asset(request: Request, url: URL, env: Env) {
     const fallback = await env.ASSETS.fetch(new Request(new URL(`/${deck}/`, url), request));
     if (fallback.ok) return withHeaders(fallback, false);
   }
-  if (res.status === 404) return notice(404, "找不到这份讲稿", `地址可能写错了，或者讲稿已经改名。<a href="/">回到讲稿列表</a>`);
+  if (res.status === 404) return notice(404, "找不到这份讲稿", `地址可能写错了，或者讲稿已经改名。</p><p class="actions"><a class="btn" href="/">回到讲稿列表</a>`);
   return withHeaders(res, url.pathname.startsWith(`/${deck}/assets/`));
 }
 
@@ -147,7 +155,7 @@ export default {
       return notice(403, "只对社员开放", "用 NBTCA 账号登录后再打开这个页面。");
     }
     if (url.pathname === "/") return index(request, env, email);
-    if (url.pathname === "/decks.json") return notice(404, "找不到这个页面", `<a href="/">回到讲稿列表</a>`);
+    if (url.pathname === "/decks.json") return notice(404, "找不到这个页面", `这个地址没有内容。</p><p class="actions"><a class="btn" href="/">回到讲稿列表</a>`);
     return asset(request, url, env);
   },
 } satisfies ExportedHandler<Env>;
