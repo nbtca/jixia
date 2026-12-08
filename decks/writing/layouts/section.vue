@@ -12,7 +12,8 @@
 }
 .section :deep(h1) {
   font-size: 5.5rem;
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
+  line-height: 1.15;
 }
 .section :deep(p) {
   font-size: 1.75rem;

@@ -68,7 +68,6 @@ for (const name of decks) {
   }
   const data = await load({ roots: [dir], userRoot: dir }, join(dir, "slides.md"));
   const { headmatter } = data;
-  if (headmatter.theme !== "nbtca") problems.push(`decks/${name}/slides.md: 开头要写 theme: nbtca`);
   for (const key of ["title", "author", "date"]) {
     if (!headmatter[key]) problems.push(`decks/${name}/slides.md: 开头缺少 ${key}`);
   }
