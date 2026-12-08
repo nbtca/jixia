@@ -1,19 +1,5 @@
-.tip {
-  padding: 1rem 1.2rem;
-  border-radius: 16px;
-  background: var(--panel);
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.tip strong {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--fg);
-}
-
-.bad-text {
-  color: var(--bad);
+.zhu {
+  color: var(--zhu);
 }
 
 .alt {
@@ -22,34 +8,32 @@
   gap: 0.6rem;
   margin-top: 1rem;
   padding: 0.9rem 1.1rem;
-  border-radius: 12px;
   border: 1px dashed var(--line);
   font-size: 1.05rem;
   color: var(--muted);
 }
 
-.todo {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
+.slidev-layout .todo {
+  list-style: none;
+  counter-reset: todo;
   margin-top: 2.5rem;
-  text-align: left;
+  padding: 0;
 }
 
-.todo a {
-  padding: 1.4rem;
-  border-radius: 20px;
-  background: var(--panel);
-  font-size: 1.15rem;
-  line-height: 1.5;
-  color: var(--fg);
+.slidev-layout .todo li {
+  counter-increment: todo;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.45rem;
 }
 
-.todo span {
-  display: block;
-  margin-bottom: 0.75rem;
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--glow);
+.slidev-layout .todo li::before {
+  content: counter(todo, cjk-ideographic);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--zhu);
 }

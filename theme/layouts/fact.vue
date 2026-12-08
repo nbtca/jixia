@@ -8,21 +8,21 @@
 .fact {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
+  padding-left: 9rem;
 }
 .fact :deep(h1) {
   margin: 0;
-  font-size: 9rem;
-  font-weight: 750;
+  font-family: var(--serif);
+  font-size: 10rem;
   line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .fact :deep(p) {
-  margin-top: 1.5rem;
-  font-size: 1.6rem;
+  max-width: 30em;
+  margin-top: 2rem;
+  font-size: 1.5rem;
   color: var(--muted);
 }
 </style>

@@ -21,20 +21,22 @@ const note = computed(() => props.notes[Math.min($clicks.value, props.notes.leng
 
 <style scoped>
 .explain {
-  padding: 1.5rem 1.75rem;
-  border-radius: 18px;
-  background: var(--panel);
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 2px solid var(--zhu);
 }
 .tag {
   display: block;
   margin-bottom: 0.5rem;
-  font-weight: 650;
-  color: var(--glow);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--paper);
 }
 p {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1.7;
+  color: var(--muted);
 }
 .swap-enter-active,
 .swap-leave-active {

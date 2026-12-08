@@ -18,16 +18,7 @@ const label = computed(() => labels[Math.min(at.value, labels.length - 1)]);
 <template>
   <div class="flow">
     <svg viewBox="0 0 900 230" role="img" aria-label="一次投稿的经过：从协会仓库复制，在分支上修改，提交 PR，审稿后合并回主线">
-      <defs>
-        <linearGradient id="branch" x1="0" x2="1">
-          <stop offset="0" stop-color="#5ac8fa" />
-          <stop offset="1" stop-color="#3b8dff" />
-        </linearGradient>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="6" />
-        </filter>
-      </defs>
-      <text x="0" y="66" class="strong">协会的仓库</text>
+          <text x="0" y="66" class="strong">协会的仓库</text>
       <text x="0" y="176" :class="{ off: at < 1 }">你的副本</text>
       <line x1="130" y1="60" x2="880" y2="60" class="main" />
       <circle cx="180" cy="60" r="10" class="dot" />
@@ -49,7 +40,7 @@ const label = computed(() => labels[Math.min(at.value, labels.length - 1)]);
         <text x="560" y="210" text-anchor="middle">按意见修改</text>
       </g>
       <g :class="{ off: at < 4 }">
-        <circle cx="770" cy="60" r="22" class="halo" filter="url(#glow)" />
+        <circle cx="770" cy="60" r="22" class="halo" />
         <circle cx="770" cy="60" r="13" class="dot" />
         <text x="770" y="28" text-anchor="middle" class="strong">网站更新</text>
       </g>
@@ -79,7 +70,7 @@ text {
   transition: opacity 0.5s var(--ease);
 }
 text.strong {
-  fill: var(--fg);
+  fill: var(--paper);
   font-weight: 600;
 }
 g {
@@ -95,20 +86,21 @@ g {
 }
 .branch {
   fill: none;
-  stroke: url(#branch);
+  stroke: var(--qing);
   stroke-width: 4;
   stroke-linecap: round;
   transition: stroke-dashoffset 1.1s var(--ease);
 }
 .dot {
-  fill: var(--glow);
+  fill: var(--qing);
 }
 .halo {
-  fill: var(--glow);
-  opacity: 0.7;
+  fill: none;
+  stroke: var(--zhu);
+  stroke-width: 2;
 }
 .pill {
-  fill: #111114;
+  fill: var(--ink);
   stroke: var(--line);
 }
 .label {
@@ -117,8 +109,9 @@ g {
 }
 .label strong {
   display: block;
+  font-family: var(--serif);
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .label span {
   font-size: 1.3rem;
