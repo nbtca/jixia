@@ -3,12 +3,13 @@ import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
+import sharp from "sharp";
 import subsetFont from "subset-font";
 
 const root = new URL("..", import.meta.url).pathname;
 const decksDir = join(root, "decks");
 const dist = join(root, "dist");
-const reserved = new Set(["decks.json", "robots.txt", "cdn-cgi", "fonts"]);
+const reserved = new Set(["decks.json", "robots.txt", "cdn-cgi", "fonts", "favicon.svg", "logo.svg"]);
 const images = new Set([".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".avif"]);
 
 const cli = createRequire(import.meta.url).resolve("@slidev/cli/package.json");
@@ -42,6 +43,17 @@ async function writeSubset(source, text, out) {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, woff2);
   writeFileSync(join(dirname(out), "OFL.txt"), readFileSync(join(root, "scripts/noto-serif-ofl.txt")));
+}
+
+// The index shows each deck's first slide, so the build renders it in Chromium and keeps a small WebP.
+async function cover(name, dir) {
+  const out = join(root, "node_modules/.cache/jixia/covers", name);
+  rmSync(out, { recursive: true, force: true });
+  execFileSync(join(root, "node_modules/.bin/slidev"), ["export", "slides.md", "--format", "png", "--range", "1", "--output", out, "--timeout", "60000"], {
+    cwd: dir,
+    stdio: ["ignore", "ignore", "inherit"],
+  });
+  await sharp(join(out, "1.png")).resize(1280).webp({ quality: 82 }).toFile(join(dist, name, "cover.webp"));
 }
 
 const only = process.argv[2];
@@ -96,12 +108,14 @@ for (const { name, dir, data } of loaded) {
   });
   // Static Assets only reads _redirects at the root; the Worker handles deck routing.
   rmSync(join(dist, name, "_redirects"), { force: true });
+  await cover(name, dir);
   const { headmatter, slides } = data;
   entries.push({
     name,
     title: String(headmatter.title),
     author: String(headmatter.author),
     date: day(headmatter.date),
+    info: headmatter.info ? String(headmatter.info).trim() : "",
     slides: slides.length,
   });
 }
@@ -110,6 +124,11 @@ entries.sort((a, b) => b.date.localeCompare(a.date));
 writeFileSync(join(dist, "decks.json"), JSON.stringify(entries));
 const indexText = readFileSync(join(root, "src/worker.ts"), "utf8") + entries.map((e) => e.title + e.author).join("");
 await writeSubset(source, indexText, join(dist, "fonts/serif.woff2"));
+writeFileSync(join(dist, "favicon.svg"), readFileSync(join(root, "assets/favicon.svg")));
+writeFileSync(join(dist, "logo.svg"), readFileSync(join(root, "assets/nbtca-logo.svg")));
 writeFileSync(join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n");
 const size = (dir) => files(dir).reduce((n, f) => n + statSync(f).size, 0);
-for (const e of entries) console.log(`${e.name}: ${(size(join(dist, e.name)) / 1024).toFixed(0)} KB`);
+for (const e of entries) {
+  const kb = (file) => (statSync(file).size / 1024).toFixed(0);
+  console.log(`${e.name}: ${(size(join(dist, e.name)) / 1024).toFixed(0)} KB, cover ${kb(join(dist, e.name, "cover.webp"))} KB`);
+}
