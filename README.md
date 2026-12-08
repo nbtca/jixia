@@ -37,15 +37,14 @@ always read with its speaker's context and is not passed around without it.
   components and CSS inside the deck's own directory, and nothing leaks into
   other decks. [`decks/writing`](decks/writing) is a keynote-style example.
 - **A site with a style of its own.** The index takes its look from the name:
-  a Song serif on dark ink, faint bamboo-slip rules and a red seal, with sizes
-  counted in characters.
+  a Song serif on dark ink and a red seal, set on a grid counted in characters.
 - **Members only, checked twice.** Cloudflare Access signs members in with
   their NBTCA account, and the Worker verifies the Access token on every
   request, so a misconfigured Access application still keeps the site closed.
 - **Merge to publish.** A pull request is checked by CI. Once it is merged into
   `main`, the deck is live.
 
-<img alt="The ppt.nbtca.space index: a red seal, the title 讲过的课，留在这里, the list of decks, and a note on the name" src="docs/index.webp" width="820">
+<img alt="The ppt.nbtca.space index: a red seal, the line 协会的讲座、分享和培训，讲稿都留在这里, the list of decks, and a note on the name" src="docs/index.webp" width="820">
 
 ## Add a deck
 
@@ -111,15 +110,19 @@ through every slide. PDF download stays off unless a deck turns it on.
 ## The site
 
 The index and the sign-in notice are rendered by the Worker in
-`src/worker.ts`. Their style comes from the name: headlines in Noto Serif SC
-on ink `#111110`, paper-coloured text `#ece6da`, a red seal `#c4402f`, and
-faint vertical rules like bamboo slips.
+`src/worker.ts`. They have one job each: list the decks, and say who may see
+them. The style comes from the name: a red seal, headlines in Noto Serif SC,
+paper-coloured text `#ebe5d9` on ink `#121211`.
 
-The page is set the way Chinese books are: on a grid counted in characters.
-Body text is 17 px, the column holds 48 characters, and every vertical step is
-a multiple of one 30 px line. Paragraphs are justified, and opening
-punctuation at the start of a line is trimmed. The build keeps only the
-glyphs these pages use, so the font is about 90 KB instead of 11 MB.
+The page is set on a character grid, the way Chinese books are. The column is
+a whole number of 17 px characters (40 on a desktop, fewer on a phone, never a
+fraction), and every block is a whole number of 30 px lines, so text that
+starts on the grid stays on it. Rules are drawn as backgrounds and add no
+height. Paragraphs are justified, which only stays even because the column is
+a whole number of characters. Punctuation in headlines is set half-width.
+
+The build keeps only the glyphs these pages use, so the font is about 90 KB
+instead of 11 MB.
 
 ## How it works
 
